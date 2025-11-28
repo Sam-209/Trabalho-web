@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendário de Agendamentos</title>
+  <link rel="stylesheet" href="styleFiltro.css" />
+</head>
+
+<body>
+
+  <header>
+    <img src="img/Perfil.png" alt="Perfil" />
+    <div class="header-buttons">
+      <button><a href="index.html">Calendário</a></button>
+      <button class="pesquisa"><i class="fa fa-search"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <table id="Tabela-agendamentos">
+      <thead>
+        <tr>
+          <th id="titulo" class="th-buttons">Título </th>
+          <th id="horario" class="th-buttons">Horário </th>
+          <th id="descricao" class="th-buttons">Descrição </th>
+          <th id="dia" class="th-buttons">Dia</th>
+          <th id="caracteristica" class="th-buttons">Categoria</th>
+          <th id="cor" class="th-buttons">Cor</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="lista-agendamentos">
+
+      </tbody>
+    </table>
+  </main>
+
+  <div class="confirm-overlay hidden">
+    <div class="confirm-box">
+      <p class="confirm-msg">Tem certeza que deseja excluir?</p>
+      <div class="confirm-buttons">
+        <button class="confirm-cancel">Cancelar</button>
+        <button class="confirm-delete">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-edit-overlay hidden">
+    <div class="modal-edit">
+      <h3>Editar Agendamento</h3>
+
+      <label>Título</label>
+      <input type="text" class="input-edit-titulo" placeholder="Ex: Consulta" />
+
+      <label>Horário</label>
+      <input type="time" class="input-edit-horario" />
+
+      <label>Descrição</label>
+      <textarea class="input-edit-descricao" rows="4" placeholder="Observações..."></textarea>
+
+      <label>Categoria</label>
+      <textarea class="input-edit-Categoria" rows="1" placeholder="Categoria..."></textarea>
+
+      <div class="modal-buttons edit-buttons">
+        <button class="btn-edit-cancelar">Cancelar</button>
+        <button class="btn-salvarAlt" method="POST">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="scriptFiltro.js"></script>
+</body>
+
+</html>

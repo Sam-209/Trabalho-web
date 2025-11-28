@@ -1,0 +1,406 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    background-color: #58af9b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+}
+
+header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button{
+    background-color: white;
+    color: #58af9b;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e0e0e0;
+}
+.edit-buttons{
+    justify-content: center;
+}
+.btn-edit-cancelar{
+    background-color:red;
+    color:white;
+}
+.btn-salvarAlt{
+    background-color:lightgreen;
+    color:black;
+}
+
+/* Main layout */
+main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+/* --- BARRA LATERAL --- */
+.agenda-aside {
+    width: 28%;
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+}
+
+main.no-selection .agenda-aside {
+    display: none;
+}
+
+main.no-selection .calendar-section {
+    width: 100%;
+}
+
+/* --- CONTEÚDO DO ASIDE --- */
+aside h2 {
+    margin-bottom: 10px;
+    color: #58af9b;
+}
+
+.agenda-item {
+    background-color: #f1f1f1;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.agenda-item strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* botão de deletar por item */
+.agenda-item .btn-delete-item {
+    margin-top: 8px;
+    padding: 6px 8px;
+    border: none;
+    background: #e74c3c;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* --- CALENDÁRIO --- */
+.calendar-section {
+    flex: 1;
+    padding: 20px;
+    transition: 0.3s;
+    overflow-y: auto;
+}
+
+.month-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.month-title {
+    font-size: 1.4rem;
+    color: #58af9b;
+}
+
+/* Linha dos dias da semana */
+.dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    padding: 10px 0;
+    background: #58af9b;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.dias-semana div {
+    padding: 5px 0;
+    color: white;
+}
+
+/* Grid do calendário */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    padding-bottom: 20px;
+    overflow-y: auto;
+}
+
+.day {
+    background-color: white;
+    border-radius: 8px;
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    min-height: 80px;
+    height: auto;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 8px;
+    flex-direction: column;
+    border: 1px solid #e5e5e5;
+
+}
+
+.day:hover {
+    background-color: #dfe8ff;
+}
+
+.day .day-number {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.day .day-events {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* destaque quando selecionado */
+.day.selected {
+    background-color: #58af9b;
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+.modal-edit-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal {
+    background: #fff;
+    padding: 18px;
+    width: 360px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal h3 {
+    margin-bottom: 10px;
+}
+
+.modal label {
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+.modal input,
+.modal textarea, .modal select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 0.95rem;
+}
+
+.modal textarea {
+    resize: vertical;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.modal-edit {
+    background: #fff;
+    padding: 18px;
+    width: 360px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+a{
+    text-decoration: none;
+    color: #58af9b;
+}
+
+.modal-edit h3 {
+    margin-bottom: 10px;
+}
+
+.modal-edit label {
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+.modal-edit input,
+.modal-edit textarea{
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 0.95rem;
+}
+
+.modal-edit textarea {
+    resize: vertical;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+.btn-cancelar {
+    flex: 1;
+    background: #ddd;
+    color: #333;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-salvar {
+    flex: 1;
+    background: #58af9b;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Responsividade */
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+    }
+
+    .agenda-aside {
+        width: 100%;
+        height: auto;
+    }
+
+    .calendar-section {
+        padding: 12px;
+        overflow-y: auto;
+    }
+
+    .calendar-grid {
+        padding-bottom: 20px;
+    }
+
+}
+
+.day-events .event {
+    background: #58af9b;
+    color: white;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-bottom: 3px;
+    width: fit-content;
+}
+
+.day-events .event:hover {
+    background: #3e8e7e;
+}
+
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.confirm-box {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.confirm-cancel {
+    background: #ddd;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.confirm-delete {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.confirm-overlay.hidden {
+    display: none !important;
+}

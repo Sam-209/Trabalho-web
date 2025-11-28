@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendário de Agendamentos</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header>
+        <img src="img/Perfil.png" alt="Perfil" />
+        <div class="header-buttons">
+            <button><a href="Filtragem.html">Filtrar</a></button>
+            <button class="add-btn">Adicionar</button>
+            <button class="remove-btn">Remover último</button>
+        </div>
+    </header>
+
+    <main class="no-selection">
+
+        <!-- Barra lateral (agenda) -->
+        <aside class="agenda-aside">
+            <h2>Agendamentos</h2>
+            <div class="agenda-list">
+                <p>Selecione um dia no calendário.</p>
+            </div>
+        </aside>
+
+        <!-- Seção do calendário -->
+        <section class="calendar-section">
+
+            <div class="month-control">
+                <button class="prev-month">◀</button>
+                <h2 class="month-title"></h2>
+                <button class="next-month">▶</button>
+            </div>
+
+            <div class="dias-semana">
+                <div>Dom</div>
+                <div>Seg</div>
+                <div>Ter</div>
+                <div>Qua</div>
+                <div>Qui</div>
+                <div>Sex</div>
+                <div>Sáb</div>
+            </div>
+
+            <div class="calendar-grid">
+                <!-- dias gerados via JS -->
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Modal de criação -->
+    <div class="modal-overlay hidden">
+        <div class="modal">
+            <h3>Novo Agendamento</h3>
+
+            <label>Título</label>
+            <input type="text" class="input-titulo" placeholder="Ex: Consulta" />
+
+            <label>Horário</label>
+            <input type="time" class="input-horario" />
+
+            <label>Descrição</label>
+            <textarea class="input-descricao" rows="4" placeholder="Observações..."></textarea>
+
+            <label>Categoria</label>
+            <textarea class="input-Categoria" rows="1" placeholder="Categoria..."></textarea>
+
+            <label>Cor</label>
+            <select id="cor">
+                <option value="green">Verde</option>
+                <option value="gray">Cinza</option>
+                <option value="cyan">Ciano</option>
+                <option value="black">Preto</option>
+                <option value="blue">Azul</option>
+                <option value="white">Branco</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button class="btn-cancelar">Cancelar</button>
+                <button class="btn-salvar" method="POST">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmaçõa de Exluir -->
+    <div class="confirm-overlay hidden">
+        <div class="confirm-box">
+            <p class="confirm-msg">Tem certeza que deseja excluir?</p>
+            <div class="confirm-buttons">
+                <button class="confirm-cancel">Cancelar</button>
+                <button class="confirm-delete">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de edição -->
+    <div class="modal-edit-overlay hidden">
+        <div class="modal-edit">
+            <h3>Editar Agendamento</h3>
+
+            <label>Título</label>
+            <input type="text" class="input-edit-titulo" placeholder="Ex: Consulta" />
+
+            <label>Horário</label>
+            <input type="time" class="input-edit-horario" />
+
+            <label>Descrição</label>
+            <textarea class="input-edit-descricao" rows="4" placeholder="Observações..."></textarea>
+
+            <label>Categoria</label>
+            <textarea class="input-edit-Categoria" rows="1" placeholder="Categoria..."></textarea>
+
+            <div class="modal-buttons edit-buttons">
+                <button class="btn-edit-cancelar">Cancelar</button>
+                <button class="btn-salvarAlt" method="POST">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
